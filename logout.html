@@ -1,0 +1,146 @@
+<!-- logout.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logout</title>
+  <link rel="stylesheet" href="logout.css">
+  <style>
+  /* logout.css */
+
+body{
+  background:#0f172a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  font-family:Arial;
+}
+
+.logout-box{
+  background:#1e293b;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  color:white;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 20px;
+  background:#ef4444;
+  border:none;
+  border-radius:10px;
+  color:white;
+  cursor:pointer;
+}
+/* NAVBAR CSS */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, sans-serif;
+}
+
+.logo{
+  color:#38bdf8;
+  font-size:24px;
+  font-weight:bold;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+.nav-links li a{
+  text-decoration:none;
+  color:white;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.nav-links li a:hover{
+  color:#38bdf8;
+}
+
+.logout-btn{
+  background:#ef4444;
+  padding:8px 14px;
+  border-radius:8px;
+}
+
+.logout-btn:hover{
+  background:#dc2626;
+  color:white !important;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px){
+
+  .navbar{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+}
+</style>
+</head>
+<body>
+    <!-- NAVBAR -->
+
+<nav class="navbar">
+  <div class="logo">MySite</div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="FAQ.html">FAQ</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="settings.html">Settings</a></li>
+    <li><a href="statistics.html">Statistics</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+    <li><a href="signin.html">Signin</a></li>
+    <li><a href="signup.html">Signup</a></li>
+    <li><a href="logout.html" class="logout-btn">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="logout-box">
+  <h1>Logout</h1>
+  <p>Are you sure you want to logout?</p>
+  <button onclick="logoutUser()">Logout</button>
+</div>
+
+<script>
+document.querySelector("button").addEventListener("click", function(){
+
+  // REMOVE USER DATA
+  localStorage.removeItem("username");
+
+  // REDIRECT TO DASHBOARD
+  window.location.href = "index.html"; // or dashboard.html
+
+});
+
+function logoutUser(){
+
+  // clear stored user
+  localStorage.removeItem("username");
+
+  // redirect
+  window.location.href = "index.html"; // your dashboard page
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ</title>
+
+<style>
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#0f172a,#111827);
+  color:white;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+  background:#1e293b;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:#38bdf8;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:18px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:#38bdf8;
+}
+
+.logout-btn{
+  background:#ef4444;
+  padding:6px 12px;
+  border-radius:8px;
+}
+
+/* CONTAINER */
+.container{
+  max-width:700px;
+  margin:50px auto;
+  padding:20px;
+}
+
+/* TITLE */
+h1{
+  text-align:center;
+  margin-bottom:20px;
+  color:#38bdf8;
+  animation:fadeIn 0.8s ease;
+}
+
+/* ACCORDION BOX */
+.faq-item{
+  background:#1f2937;
+  margin-bottom:12px;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  animation:slideUp 0.5s ease;
+}
+
+/* QUESTION */
+.question{
+  padding:15px;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:bold;
+}
+
+.question:hover{
+  background:#273244;
+}
+
+/* ANSWER */
+.answer{
+  max-height:0;
+  overflow:hidden;
+  transition:0.4s ease;
+  padding:0 15px;
+  color:#cbd5e1;
+}
+
+.faq-item.active .answer{
+  max-height:200px;
+  padding:15px;
+}
+
+/* ICON */
+.icon{
+  transition:0.3s;
+}
+
+.faq-item.active .icon{
+  transform:rotate(180deg);
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(-10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideUp{
+  from{opacity:0; transform:translateY(15px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">MySite</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="settings.html">Settings</a></li>
+    <li><a href="statistics.html">Statistics</a></li>
+    <li><a href="signup.html">Signup</a></li>
+    <li><a href="logout.html" class="logout-btn">Logout</a></li>
+  </ul>
+</nav>
+
+<!-- FAQ -->
+<div class="container">
+  <h1>Frequently Asked Questions</h1>
+
+  <div class="faq-item">
+    <div class="question">
+      How do I sign up?
+      <span class="icon">⌄</span>
+    </div>
+    <div class="answer">
+      Click the signup button in the navbar and fill in your details to create an account.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="question">
+      Is this platform free?
+      <span class="icon">⌄</span>
+    </div>
+    <div class="answer">
+      Yes, it is completely free to use with all basic features included.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="question">
+      How do I reset my password?
+      <span class="icon">⌄</span>
+    </div>
+    <div class="answer">
+      Go to settings and click "Reset Password" to update your credentials.
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ACCORDION FUNCTION
+const items = document.querySelectorAll(".faq-item");
+
+items.forEach(item => {
+  item.querySelector(".question").addEventListener("click", () => {
+    item.classList.toggle("active");
+  });
+});
+</script>
+
+</body>
+</html>

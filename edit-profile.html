@@ -1,0 +1,166 @@
+<!-- edit-profile.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile</title>
+
+  <style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#0f172a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.edit-profile-container{
+  background:#1e293b;
+  padding:40px;
+  width:400px;
+  border-radius:20px;
+  color:white;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.edit-profile-container h1{
+  text-align:center;
+  margin-bottom:30px;
+  color:#38bdf8;
+}
+
+.input-box{
+  margin-bottom:20px;
+}
+
+.input-box label{
+  display:block;
+  margin-bottom:8px;
+}
+
+.input-box input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#38bdf8;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#0ea5e9;
+}
+
+/* SUCCESS MESSAGE */
+
+.success-message{
+  margin-top:20px;
+  background:green;
+  padding:12px;
+  border-radius:10px;
+  text-align:center;
+  display:none;
+}
+
+  </style>
+</head>
+
+<body>
+
+<div class="edit-profile-container">
+
+  <h1>Edit Profile</h1>
+
+  <!-- IMPORTANT -->
+  <form id="profileForm">
+
+    <div class="input-box">
+      <label>Full Name</label>
+      <input type="text" id="name" placeholder="John Doe" required>
+    </div>
+
+    <div class="input-box">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="john123" required>
+    </div>
+
+    <div class="input-box">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="johndoe@gmail.com" required>
+    </div>
+
+    <div class="input-box">
+      <label>Profession</label>
+      <input type="text" id="profession" placeholder="Frontend Developer" required>
+    </div>
+
+    <div class="input-box">
+      <label>Upload Profile Picture</label>
+      <input type="file">
+    </div>
+
+    <button type="submit">Save Changes</button>
+
+  </form>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="success-message" id="successMessage">
+    Profile has been edited successfully!
+  </div>
+
+</div>
+
+<script>
+
+document.getElementById("profileForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    // GET VALUES
+    let name = document.getElementById("name").value;
+    let username = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let profession = document.getElementById("profession").value;
+
+    // SAVE TO LOCAL STORAGE
+    localStorage.setItem("profileName", name);
+    localStorage.setItem("profileUsername", username);
+    localStorage.setItem("profileEmail", email);
+    localStorage.setItem("profileProfession", profession);
+
+    // SHOW SUCCESS MESSAGE
+    document.getElementById("successMessage").style.display = "block";
+
+    // WAIT 3 SECONDS THEN GO TO PROFILE PAGE
+    setTimeout(function(){
+
+      window.location.href = "profile.html";
+
+    }, 3000);
+
+});
+
+</script>
+
+</body>
+</html>

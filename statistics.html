@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistics Dashboard</title>
+
+<style>
+
+/* BACKGROUND */
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:30px;
+}
+
+/* NAVBAR */
+.navbar{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+  background:rgba(255,255,255,0.05);
+  border-radius:12px;
+  backdrop-filter:blur(10px);
+  margin-bottom:30px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:#38bdf8;
+}
+
+.nav-links{
+  display:flex;
+  gap:15px;
+  list-style:none;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:#38bdf8;
+}
+
+/* TITLE */
+h1{
+  margin-bottom:20px;
+  color:#38bdf8;
+}
+
+/* STATS GRID */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  width:100%;
+  max-width:1000px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+/* BIG NUMBER */
+.number{
+  font-size:32px;
+  font-weight:bold;
+  color:#4ade80;
+}
+
+/* LABEL */
+.label{
+  margin-top:5px;
+  color:#cbd5e1;
+}
+
+/* PROGRESS BAR */
+.bar{
+  height:8px;
+  background:#334155;
+  border-radius:10px;
+  margin-top:15px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  background:linear-gradient(90deg,#38bdf8,#4ade80);
+  width:0;
+  animation:load 2s forwards;
+}
+
+@keyframes load{
+  to{ width:var(--value); }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">MyStats</div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="settings.html">Settings</a></li>
+  </ul>
+</div>
+
+<h1>📊 Analytics Overview</h1>
+
+<!-- STATS -->
+<div class="stats">
+
+  <div class="card">
+    <div class="number" data-value="1200">0</div>
+    <div class="label">Users</div>
+    <div class="bar"><div class="fill" style="--value:90%"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="number" data-value="450">0</div>
+    <div class="label">Projects</div>
+    <div class="bar"><div class="fill" style="--value:70%"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="number" data-value="98">0</div>
+    <div class="label">Success Rate %</div>
+    <div class="bar"><div class="fill" style="--value:98%"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="number" data-value="320">0</div>
+    <div class="label">Active Jobs</div>
+    <div class="bar"><div class="fill" style="--value:60%"></div></div>
+  </div>
+
+</div>
+
+<!-- ANIMATION SCRIPT -->
+<script>
+const counters = document.querySelectorAll(".number");
+
+counters.forEach(counter => {
+  let target = +counter.getAttribute("data-value");
+  let count = 0;
+
+  let interval = setInterval(() => {
+    count += Math.ceil(target / 50);
+    if(count >= target){
+      counter.innerText = target;
+      clearInterval(interval);
+    }else{
+      counter.innerText = count;
+    }
+  }, 30);
+});
+</script>
+
+</body>
+</html>

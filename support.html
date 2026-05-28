@@ -1,0 +1,406 @@
+<!-- support.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support</title>
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+      text-decoration:none;
+      list-style:none;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      width:100%;
+      background:#111827;
+      padding:18px 50px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+    }
+
+    .logo{
+      color:#38bdf8;
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-links a{
+      color:white;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#38bdf8;
+    }
+
+    /* SUPPORT CONTAINER */
+
+    .support-container{
+      width:90%;
+      max-width:1200px;
+      margin:50px auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(350px, 1fr));
+      gap:30px;
+    }
+
+    /* LEFT SIDE */
+
+    .support-info{
+      background:#1e293b;
+      padding:35px;
+      border-radius:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .support-info h1{
+      color:#38bdf8;
+      margin-bottom:20px;
+      font-size:40px;
+    }
+
+    .support-info p{
+      line-height:1.8;
+      color:#cbd5e1;
+      margin-bottom:25px;
+    }
+
+    .info-box{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin-bottom:25px;
+      background:#334155;
+      padding:18px;
+      border-radius:15px;
+    }
+
+    .info-box i{
+      font-size:25px;
+      color:#38bdf8;
+    }
+
+    .info-box h3{
+      margin-bottom:5px;
+    }
+
+    /* FORM */
+
+    .support-form{
+      background:#1e293b;
+      padding:35px;
+      border-radius:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .support-form h2{
+      margin-bottom:25px;
+      color:#38bdf8;
+      text-align:center;
+    }
+
+    .input-box{
+      margin-bottom:20px;
+    }
+
+    .input-box input,
+    .input-box textarea{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      outline:none;
+      font-size:15px;
+      background:#334155;
+      color:white;
+    }
+
+    .input-box textarea{
+      resize:none;
+      height:150px;
+    }
+
+    .submit-btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      background:#38bdf8;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .submit-btn:hover{
+      background:#0ea5e9;
+    }
+
+    /* FAQ SECTION */
+
+    .faq-section{
+      width:90%;
+      max-width:1200px;
+      margin:40px auto;
+    }
+
+    .faq-title{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .faq-title h2{
+      color:#38bdf8;
+      font-size:38px;
+    }
+
+    .faq-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+      gap:25px;
+    }
+
+    .faq-card{
+      background:#1e293b;
+      padding:25px;
+      border-radius:20px;
+      transition:0.3s;
+    }
+
+    .faq-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .faq-card h3{
+      color:#38bdf8;
+      margin-bottom:15px;
+    }
+
+    .faq-card p{
+      line-height:1.7;
+      color:#cbd5e1;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#111827;
+      padding:30px;
+      margin-top:50px;
+      text-align:center;
+      color:#94a3b8;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .navbar{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .support-info h1{
+        font-size:32px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+  <div class="logo">MySupport</div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Dashboard</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="statistics.html">Statistics</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="settings.html">Settings</a></li>
+    <li><a href="FAQ.html">FAQ</a></li>
+  </ul>
+
+</nav>
+
+<!-- SUPPORT SECTION -->
+
+<div class="support-container">
+
+  <!-- LEFT -->
+
+  <div class="support-info">
+
+    <h1>Need Support?</h1>
+
+    <p>
+      Our support team is available to help you with technical issues,
+      account problems, dashboard assistance, and general inquiries.
+      Send us a message and we will respond as soon as possible.
+    </p>
+
+    <div class="info-box">
+      <i class="fa-solid fa-envelope"></i>
+
+      <div>
+        <h3>Email</h3>
+        <p>support@mysite.com</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <i class="fa-solid fa-phone"></i>
+
+      <div>
+        <h3>Phone</h3>
+        <p>+254 742 844 420     or      +254 700 105 877</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <i class="fa-solid fa-location-dot"></i>
+
+      <div>
+        <h3>Location</h3>
+        <p>Nairobi, Kenya</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+
+  <div class="support-form">
+
+    <h2>Contact Support</h2>
+
+    <form id="supportForm">
+
+      <div class="input-box">
+        <input type="text" id="name" placeholder="Full Name">
+      </div>
+
+      <div class="input-box">
+        <input type="email" id="email" placeholder="Email Address">
+      </div>
+
+      <div class="input-box">
+        <input type="text" id="subject" placeholder="Subject">
+      </div>
+
+      <div class="input-box">
+        <textarea id="message" placeholder="Write your message..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Send Message
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- FAQ SECTION -->
+
+<section class="faq-section">
+
+  <div class="faq-title">
+    <h2>Frequently Asked Questions</h2>
+  </div>
+
+  <div class="faq-container">
+
+    <div class="faq-card">
+      <h3>How do I create an account?</h3>
+      <p>
+        Visit the signup page, enter your details,
+        and click create account.
+      </p>
+    </div>
+
+    <div class="faq-card">
+      <h3>How do I reset my password?</h3>
+      <p>
+        Go to the signin page and click the forgot password option.
+      </p>
+    </div>
+
+    <div class="faq-card">
+      <h3>Can I update my profile?</h3>
+      <p>
+        Yes. Visit your profile page and click edit profile.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  © 2026 MySupport. All Rights Reserved.
+</footer>
+
+<script>
+
+document.getElementById("supportForm").addEventListener("submit", function(e){
+
+  e.preventDefault();
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let subject = document.getElementById("subject").value.trim();
+  let message = document.getElementById("message").value.trim();
+
+  if(!name || !email || !subject || !message){
+    alert("All fields are required!");
+    return;
+  }
+
+  alert("Support message sent successfully!");
+
+  document.getElementById("supportForm").reset();
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Testimonials</title>
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#0f172a,#111827);
+  color:white;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+  background:#1e293b;
+}
+
+.logo{
+  color:#38bdf8;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.nav-links{
+  display:flex;
+  gap:15px;
+  list-style:none;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+}
+
+h1{
+  text-align:center;
+  margin:25px 0;
+  color:#38bdf8;
+}
+
+/* CAROUSEL */
+.carousel{
+  max-width:750px;
+  margin:0 auto;
+  overflow:hidden;
+  border-radius:15px;
+}
+
+/* SLIDES */
+.slides{
+  display:flex;
+  transition:transform 0.6s ease-in-out;
+}
+
+/* CARD */
+.card{
+  min-width:100%;
+  background:#1f2937;
+  padding:35px;
+  text-align:center;
+}
+
+/* AVATAR */
+.avatar{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid #38bdf8;
+  margin-bottom:10px;
+}
+
+/* TEXT */
+.quote{
+  font-size:17px;
+  margin:10px 0;
+  color:#e2e8f0;
+}
+
+.name{
+  color:#38bdf8;
+  font-weight:bold;
+}
+
+/* STARS */
+.stars{
+  color:#facc15;
+  margin:8px 0;
+}
+
+/* VIDEO */
+video{
+  width:100%;
+  border-radius:10px;
+}
+
+/* DOTS */
+.dots{
+  text-align:center;
+  margin-top:10px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  margin:5px;
+  background:#64748b;
+  display:inline-block;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.dot.active{
+  background:#38bdf8;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">MySite</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="FAQ.html">FAQ</a></li>
+  </ul>
+</nav>
+
+<h1>What Users Say</h1>
+
+<div class="carousel">
+  <div class="slides" id="slides">
+
+    <div class="card">
+      <img class="avatar" src="https://i.pravatar.cc/150?img=12">
+      <div class="stars">★★★★★</div>
+      <p class="quote">Amazing platform and very easy to use.</p>
+      <div class="name">— Brian</div>
+    </div>
+
+    <div class="card">
+      <img class="avatar" src="https://i.pravatar.cc/150?img=32">
+      <div class="stars">★★★★★</div>
+      <p class="quote">Very professional and smooth experience.</p>
+      <div class="name">— Sheila</div>
+    </div>
+
+    <div class="card">
+      <img class="avatar" src="https://i.pravatar.cc/150?img=42">
+      <div class="stars">★★★★★</div>
+      <p class="quote">The dashboard design is clean and modern.</p>
+      <div class="name">— Ampudu</div>
+    </div>
+
+    <div class="card">
+      <img class="avatar" src="https://i.pravatar.cc/150?img=47">
+      <div class="stars">★★★★★</div>
+      <p class="quote">Excellent experience, everything works smoothly.</p>
+      <div class="name">— Mary</div>
+    </div>
+
+    <div class="card">
+      <img class="avatar" src="https://i.pravatar.cc/150?img=21">
+      <div class="stars">★★★★★</div>
+      <p class="quote">I love the job features and UI.</p>
+      <div class="name">— Regina</div>
+    </div>
+
+    <div class="card">
+      <video controls>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4">
+      </video>
+      <div class="name">— Kevin (Video Review)</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DOTS -->
+<div class="dots">
+  <span class="dot active" onclick="goTo(0)"></span>
+  <span class="dot" onclick="goTo(1)"></span>
+  <span class="dot" onclick="goTo(2)"></span>
+  <span class="dot" onclick="goTo(3)"></span>
+  <span class="dot" onclick="goTo(4)"></span>
+  <span class="dot" onclick="goTo(5)"></span>
+</div>
+
+<script>
+
+let index = 0;
+const slides = document.getElementById("slides");
+const dots = document.querySelectorAll(".dot");
+
+const totalSlides = 6;
+
+/* SHOW SLIDE */
+function show(i){
+  index = i;
+  slides.style.transform = `translateX(-${i * 100}%)`;
+
+  dots.forEach(d => d.classList.remove("active"));
+  if(dots[i]) dots[i].classList.add("active");
+}
+
+/* AUTO SLIDE */
+setInterval(() => {
+  index = (index + 1) % totalSlides;
+  show(index);
+}, 4000);
+
+/* CLICK DOT */
+function goTo(i){
+  show(i);
+}
+
+/* SWIPE */
+let startX = 0;
+
+slides.addEventListener("touchstart", e => {
+  startX = e.touches[0].clientX;
+});
+
+slides.addEventListener("touchend", e => {
+  let endX = e.changedTouches[0].clientX;
+
+  if(startX > endX + 50){
+    show((index + 1) % totalSlides);
+  }
+
+  if(startX < endX - 50){
+    show((index - 1 + totalSlides) % totalSlides);
+  }
+});
+
+</script>
+
+</body>
+</html>
